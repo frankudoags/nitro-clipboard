@@ -1,0 +1,19 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "nitroclipboard"
+  ],
+  "ios": {
+    "iosModuleName": "NitroClipboard"
+  },
+  "android": {
+    "androidNamespace": [
+      "nitroclipboard"
+    ],
+    "androidCxxLibName": "NitroClipboard"
+  },
+  "autolinking": {},
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}
