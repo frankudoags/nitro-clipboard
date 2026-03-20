@@ -12,7 +12,18 @@
     ],
     "androidCxxLibName": "NitroClipboard"
   },
-  "autolinking": {},
+  "autolinking": {
+    "Clipboard": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridClipboard"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridClipboard"
+      }
+    }
+  },
   "ignorePaths": [
     "**/node_modules"
   ]
