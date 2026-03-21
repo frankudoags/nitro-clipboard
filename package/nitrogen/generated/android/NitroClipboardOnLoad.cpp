@@ -16,6 +16,7 @@
 #include <NitroModules/HybridObjectRegistry.hpp>
 
 #include "JHybridClipboardSpec.hpp"
+#include <NitroModules/DefaultConstructableObject.hpp>
 
 namespace margelo::nitro::nitroclipboard {
 
@@ -25,7 +26,14 @@ int initialize(JavaVM* vm) {
   });
 }
 
-
+struct JHybridClipboardSpecImpl: public jni::JavaClass<JHybridClipboardSpecImpl, JHybridClipboardSpec::JavaPart> {
+  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitroclipboard/HybridClipboard;";
+  static std::shared_ptr<JHybridClipboardSpec> create() {
+    static const auto constructorFn = javaClassStatic()->getConstructor<JHybridClipboardSpecImpl::javaobject()>();
+    jni::local_ref<JHybridClipboardSpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
+    return javaPart->getJHybridClipboardSpec();
+  }
+};
 
 void registerAllNatives() {
   using namespace margelo::nitro;
@@ -35,7 +43,12 @@ void registerAllNatives() {
   margelo::nitro::nitroclipboard::JHybridClipboardSpec::CxxPart::registerNatives();
 
   // Register Nitro Hybrid Objects
-  
+  HybridObjectRegistry::registerHybridObjectConstructor(
+    "Clipboard",
+    []() -> std::shared_ptr<HybridObject> {
+      return JHybridClipboardSpecImpl::create();
+    }
+  );
 }
 
 } // namespace margelo::nitro::nitroclipboard
